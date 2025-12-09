@@ -1,0 +1,360 @@
+/* ===== CSS Reset & Base ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: #fafafa;
+    color: #1a1a1a;
+    overflow: hidden;
+    min-height: 100vh;
+}
+
+/* ===== Mode Colors ===== */
+:root {
+    --color-direct: #000000;
+    --color-indirect: #4a5240;
+    --color-relational: #5b7fa6;
+    --color-experimental: #6b5d5a;
+    --current-mode-color: #000000;
+}
+
+/* ===== Navigation Bar ===== */
+.nav-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    gap: 24px;
+    padding: 20px 24px;
+    background: rgba(250, 250, 250, 0.95);
+    z-index: 1000;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.nav-item {
+    font-size: 14px;
+    color: #1a1a1a;
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.nav-item:hover {
+    opacity: 0.5;
+}
+
+/* ===== Mode Filter Bar ===== */
+.filter-bar {
+    position: fixed;
+    top: 70px;
+    left: 24px;
+    display: flex;
+    gap: 12px;
+    z-index: 900;
+}
+
+.filter-btn {
+    padding: 8px 16px;
+    font-family: 'Georgia', 'Times New Roman', serif;
+    font-size: 13px;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.filter-btn.active {
+    background: #1a1a1a;
+    color: #ffffff;
+    border-color: #1a1a1a;
+}
+
+/* ===== Cloud Container ===== */
+.cloud-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: calc(100% - 380px);
+    height: 100vh;
+    perspective: 1200px;
+    transform-style: preserve-3d;
+    overflow: hidden;
+}
+
+/* ===== Image Tiles ===== */
+.image-tile {
+    position: absolute;
+    cursor: pointer;
+    transition: transform 0.3s ease, filter 0.3s ease, opacity 0.3s ease;
+    transform-style: preserve-3d;
+    will-change: transform;
+}
+
+.image-tile img {
+    display: block;
+    width: 180px;
+    height: auto;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.image-tile:hover {
+    transform: scale(1.02) !important;
+    filter: brightness(1.08);
+    z-index: 100 !important;
+}
+
+.tile-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 12px;
+    color: #666;
+}
+
+.mode-marker {
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+}
+
+.mode-marker.direct {
+    background: var(--color-direct);
+}
+
+.mode-marker.indirect {
+    background: var(--color-indirect);
+}
+
+.mode-marker.relational {
+    background: var(--color-relational);
+}
+
+.mode-marker.experimental {
+    background: var(--color-experimental);
+}
+
+/* Opacity filtering */
+.image-tile.dimmed {
+    opacity: 0.25;
+}
+
+/* ===== Metadata Panel ===== */
+.metadata-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 350px;
+    height: 100vh;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.98);
+    border-left: 1px solid rgba(0, 0, 0, 0.08);
+    overflow-y: auto;
+    z-index: 800;
+    color: var(--current-mode-color);
+    transition: color 0.3s ease;
+}
+
+.metadata-title {
+    font-size: 24px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.metadata-subheader {
+    font-size: 16px;
+    font-weight: normal;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+.metadata-description {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 24px;
+}
+
+.metadata-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.metadata-tags li {
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid currentColor;
+    opacity: 0.6;
+}
+
+.metadata-timestamp {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 12px;
+}
+
+/* Panel color modes */
+.metadata-panel.mode-direct {
+    color: var(--color-direct);
+}
+
+.metadata-panel.mode-indirect {
+    color: var(--color-indirect);
+}
+
+.metadata-panel.mode-relational {
+    color: var(--color-relational);
+}
+
+.metadata-panel.mode-experimental {
+    color: var(--color-experimental);
+}
+
+/* ===== Modal Overlay ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.modal-overlay.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    position: relative;
+    display: flex;
+    gap: 40px;
+    max-width: 90vw;
+    max-height: 90vh;
+    background: #ffffff;
+    padding: 40px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    background: none;
+    border: none;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    color: #666;
+    transition: color 0.2s ease;
+}
+
+.modal-close:hover {
+    color: #000;
+}
+
+.modal-image {
+    max-width: 500px;
+    max-height: 70vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+.modal-metadata {
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+}
+
+.modal-title {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.modal-subheader {
+    font-size: 16px;
+    font-weight: normal;
+    opacity: 0.7;
+    margin-bottom: 20px;
+}
+
+.modal-description {
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 24px;
+}
+
+.modal-tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.modal-tags li {
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid #ccc;
+}
+
+.modal-timestamp {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: auto;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .cloud-container {
+        width: 100%;
+    }
+
+    .metadata-panel {
+        width: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .modal-content {
+        flex-direction: column;
+        padding: 30px;
+    }
+
+    .modal-image {
+        max-width: 100%;
+    }
+
+    .metadata-panel {
+        width: 280px;
+        padding: 24px;
+    }
+}
+
+/* ===== Accessibility ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
